@@ -19,6 +19,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Verify checked-out code
+        run: |
+          echo "Commit: $(git rev-parse HEAD)"
+          grep -n 'model:' index.js
+
       - name: Test Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
